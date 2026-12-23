@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-23 · Python environment
+
+Created an isolated Python 3.12.4 environment and pinned dependencies in requirements.txt. The dependency check and offline imports passed. A synthetic price test extracted 1500 from “1500 birr”. Telegram authentication and data collection have not started.
+
 ## 2026-12-23 · Phase 1 preparation
 
 Recorded ten unique candidate handles (CH01–CH10) in the private channel list after excluding one duplicate link. Next, verify public access, skincare listings and collection rules, starting with CH01.

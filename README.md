@@ -21,6 +21,24 @@ The smaller pack costs less upfront. The larger pack costs 400 ETB less per 100 
 
 Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate. No listings have been collected and no pipeline is running yet.
 
+## Local setup
+
+Use Python 3.12. In PowerShell, run these commands from the project folder on a fresh checkout.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+In VS Code, run **Python: Select Interpreter** from the command palette and choose `.venv\Scripts\python.exe`. In PowerShell, optionally run `.\.venv\Scripts\Activate.ps1` to use the shorter `python` command for that terminal session.
+
+Telethon will read eligible channels, pandas will summarize listings, python-dotenv will load local settings and pytest will run tests. You can check imports offline without Telegram credentials.
+
+```powershell
+.\.venv\Scripts\python.exe -c "import telethon, pandas, dotenv, pytest"
+```
+
 ## How the demo will be evaluated
 
 - Replay a batch and count duplicate listings by channel and message ID.
