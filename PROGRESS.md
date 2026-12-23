@@ -2,7 +2,9 @@
 
 ## Channel lookup
 
-Updated telegram_connection.py to look up one broadcast channel and disconnect automatically. Five offline cases passed, covering a channel, a user, a supergroup, a failed lookup and empty input. Live CH01 verification is pending.
+Updated telegram_connection.py to look up one broadcast channel and disconnect automatically. Five offline cases passed, covering a channel, a user, a supergroup, a failed lookup and empty input.
+
+The first live lookup returned a broadcast channel. Its username differs from the original CH01 entry. Compare numeric IDs before linking the handles. Collection permissions remain pending.
 
 ## 2026-12-23 · Telegram configuration
 
