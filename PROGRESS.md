@@ -1,5 +1,9 @@
 # Progress
 
+## Channel lookup
+
+Updated telegram_connection.py to look up one broadcast channel and disconnect automatically. Five offline cases passed, covering a channel, a user, a supergroup, a failed lookup and empty input. Live CH01 verification is pending.
+
 ## 2026-12-23 · Telegram configuration
 
 Saved credentials passed local format checks. Git ignores .env and Telegram session files. The first login succeeded according to the local run reported by the project owner. Next, resolve CH01 and check its type before reviewing collection permissions.
