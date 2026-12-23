@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-23 · Phase 1 preparation
+
+Recorded the user-provided CH01 handle in the private channel list. Public access and collection rules still need verification before ingestion.
+
 ## 2026-12-23 · Phase 0
 
 CH01 had 20 product posts and zero non-product posts. The reviewer clarified that product descriptions include written prices such as “1500 birr”. The initial 0% figure was incorrect. Confirm the number of priced posts before calculating coverage.
