@@ -39,6 +39,10 @@ Telethon will read eligible channels, pandas will summarize listings, python-dot
 .\.venv\Scripts\python.exe -c "import telethon, pandas, dotenv, pytest"
 ```
 
+## Telegram credentials
+
+On a fresh checkout, copy `.env.example` to `.env` if it does not already exist. Follow [Telegram's app registration guide](https://core.telegram.org/api/obtaining_api_id) and put the numeric API ID and API hash in `.env`. Keep login codes and passwords out of both files. Keep session files private.
+
 ## How the demo will be evaluated
 
 - Replay a batch and count duplicate listings by channel and message ID.

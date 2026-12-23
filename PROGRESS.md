@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-23 · Telegram configuration
+
+Prepared a blank local .env and a shareable .env.example. Account registration, credential entry and live authentication remain pending. Review Telegram's data use restrictions before collecting posts.
+
 ## 2026-12-23 · Python environment
 
 Created an isolated Python 3.12.4 environment and pinned dependencies in requirements.txt. The dependency check and offline imports passed. A synthetic price test extracted 1500 from “1500 birr”. Telegram authentication and data collection have not started.

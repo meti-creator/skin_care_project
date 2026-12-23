@@ -12,6 +12,8 @@ For each review, record the terms link, review date, allowed uses, restrictions 
 
 ## Data handling
 
+[Telegram API terms, section 1.5](https://core.telegram.org/api/terms) restrict AI and machine learning uses. Keep Telegram content out of the planned LLM and embedding workflows. Review collection and reuse separately before ingestion.
+
 Keep credentials, session files and private research outside Git. Collect no buyer details, comments, personal names or phone numbers. Exclude or redact contact information before persistent storage, including logs and failed records. Preserve only the permitted payload in bronze. Defer images until rights and privacy checks are complete.
 
 Use synthetic examples in public documentation until publication rights are confirmed. A price outlier alone cannot establish authenticity.
