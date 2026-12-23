@@ -6,7 +6,7 @@ Use anonymous channel codes here. Keep the mapping private. Record aggregate cou
 
 | Channel code | Dates covered | Posts sampled | Product posts | Product posts with clear prices | Languages | Main categories |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| | | | | | | |
+| CH01 | Unknown | 20 | 20 | 0 | Unknown | Unknown |
 
 For each category, count a post once if it includes that category. Count a clear price only when a written ETB amount belongs unambiguously to a specific item. Exclude delivery fees, crossed-out prices and requests to DM. Count a comparable offer when that same item also has an identifiable variant and pack size.
 
