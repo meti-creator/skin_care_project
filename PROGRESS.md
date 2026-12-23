@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Phase 1 preparation
 
-Recorded the user-provided CH01 handle in the private channel list. Public access and collection rules still need verification before ingestion.
+Recorded the user-provided CH01 and CH02 handles in the private channel list. Public access and collection rules still need verification before ingestion.
 
 ## 2026-12-23 · Phase 0
 
