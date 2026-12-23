@@ -6,7 +6,7 @@ from telethon import TelegramClient
 load_dotenv()
 
 api_id = int(os.getenv("TELEGRAM_API_ID"))
-api_hash = int(os.getenv("TELEGRAM_API_HASH"))
+api_hash = os.getenv("TELEGRAM_API_HASH")
 
 client = TelegramClient("skincare", api_id, api_hash)
 async def main():
