@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.session*
+private/
+data/
+.venv/
+__pycache__/
+.pytest_cache/

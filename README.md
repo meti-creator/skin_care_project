@@ -1,0 +1,30 @@
+# Ethiopian Skincare Price & Trust
+
+Meti Assefa · Data engineering portfolio project · Phase 0, source research
+
+**Can a shopper in Addis Ababa compare prices for the same sunscreen across sellers and see how reviewers with oily skin rated it?**
+
+The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
+
+## What makes two offers comparable?
+
+Imagine two fictional posts for the same formula.
+
+| Post | Pack price | Price per 100 ml |
+| --- | ---: | ---: |
+| 50 ml · ዋጋ 1,500 ብር | 1,500 ETB | 3,000 ETB |
+| 75 ml · 1,950 ETB | 1,950 ETB | 2,600 ETB |
+
+The smaller pack costs less upfront. The larger pack costs 400 ETB less per 100 ml. If the size is missing, the pack price still matters, but the unit price stays unknown. Different formulas or SPF variants should be compared separately.
+
+## First milestone
+
+Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate. No listings have been collected and no pipeline is running yet.
+
+## How the demo will be evaluated
+
+- Replay a batch and count duplicate listings by channel and message ID.
+- Compare extracted prices against hand labels, including posts with no stated price. Report how often the parser supplies a price when it should leave it unknown.
+- Manually check accepted catalog matches and report both the fraction correct and the fraction of listings matched.
+
+[Roadmap](ROADMAP.md) · [Source decisions](SOURCES.md) · [Session log](PROGRESS.md)
