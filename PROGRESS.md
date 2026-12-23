@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Phase 1 preparation
 
-Recorded five candidate channels (CH01–CH05) in the private channel list. Public access and collection rules still need verification before ingestion.
+Recorded six candidate channels (CH01–CH06) in the private channel list. Public access and collection rules still need verification before ingestion.
 
 ## 2026-12-23 · Phase 0
 
