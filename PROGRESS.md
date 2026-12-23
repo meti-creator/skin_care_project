@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Telegram configuration
 
-Prepared a blank local .env and a shareable .env.example. Account registration, credential entry and live authentication remain pending. Review Telegram's data use restrictions before collecting posts.
+Saved credentials passed local format checks. Git ignores .env and Telegram session files. Live authentication is pending. Review Telegram's data use restrictions before collecting posts.
 
 ## 2026-12-23 · Python environment
 
