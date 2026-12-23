@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Phase 0
 
-CH01 had 20 product posts and zero non-product posts. None of the 20 had written prices (0%). Prices remain unknown. Next, check whether prices appear in images and compare a second channel.
+CH01 had 20 product posts and zero non-product posts. The reviewer clarified that product descriptions include written prices such as “1500 birr”. The initial 0% figure was incorrect. Confirm the number of priced posts before calculating coverage.
 
 ## 2026-12-22 · Phase 0
 
