@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Phase 1 preparation
 
-Recorded eight unique candidate channels (CH01–CH08) in the private channel list after excluding one duplicate link. Public access and collection rules still need verification before ingestion.
+Recorded ten unique candidate handles (CH01–CH10) in the private channel list after excluding one duplicate link. Next, verify public access, skincare listings and collection rules, starting with CH01.
 
 ## 2026-12-23 · Phase 0
 
