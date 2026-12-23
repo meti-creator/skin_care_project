@@ -2,7 +2,7 @@
 
 ## 2026-12-23 · Telegram configuration
 
-Saved credentials passed local format checks. Git ignores .env and Telegram session files. Live authentication is pending. Review Telegram's data use restrictions before collecting posts.
+Saved credentials passed local format checks. Git ignores .env and Telegram session files. The first login succeeded according to the local run reported by the project owner. Next, resolve CH01 and check its type before reviewing collection permissions.
 
 ## 2026-12-23 · Python environment
 
