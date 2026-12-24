@@ -43,6 +43,17 @@ Telethon will read eligible channels, pandas will summarize listings, python-dot
 
 On a fresh checkout, copy `.env.example` to `.env` if it does not already exist. Follow [Telegram's app registration guide](https://core.telegram.org/api/obtaining_api_id) and put the numeric API ID and API hash in `.env`. Keep login codes and passwords out of both files. Keep session files private.
 
+## Telegram ingestion demo
+
+In your own test broadcast channel with a username, publish a synthetic text post such as `DEMO P001 1500 birr`. Replace the example handle below with yours.
+
+```powershell
+.\.venv\Scripts\python.exe script/ingest.py "@your_demo_channel"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_ingest.py
+```
+
+The importer scans the latest 20 messages once. It accepts plain, original demo posts with a P code, three digits and a positive whole price up to 99999 in birr, ETB or ብር. It stores structured observations in data/demo.db. Rerun to check duplicate counts. Only edits observed during a scan can be recorded.
+
 ## How the demo will be evaluated
 
 - Replay a batch and count duplicate listings by channel and message ID.

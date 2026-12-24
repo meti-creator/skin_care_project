@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-24 · Telegram ingestion demo
+
+Added a bounded import from an owner-created test channel to SQLite. Offline replay, changed price, channel isolation and invalid input checks passed. Live import is untested. Seller ingestion remains pending source review.
+
 ## Channel lookup
 
 Updated telegram_connection.py to look up one broadcast channel and disconnect automatically. Five offline cases passed, covering a channel, a user, a supergroup, a failed lookup and empty input.
