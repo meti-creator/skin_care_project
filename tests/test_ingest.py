@@ -4,7 +4,13 @@ from contextlib import closing
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
-from script.ingest import ingest
+from script.ingest import ingest, read_channel
+
+
+def test_channel_input(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda _: " @example ")
+    assert read_channel([]) == "@example"
+    assert read_channel(["@other"]) == "@other"
 
 
 async def sample(*texts):

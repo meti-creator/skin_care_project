@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-24 · Interactive importer
+
+Reproduced the missing channel argument error. The importer now prompts for a username when launched without arguments. Both offline tests passed. Live behavior remains unverified.
+
 ## 2026-12-24 · Telegram ingestion demo
 
 Added a bounded import from an owner-created test channel to SQLite. Offline replay, changed price, channel isolation and invalid input checks passed. Live import is untested. Seller ingestion remains pending source review.

@@ -55,7 +55,19 @@ async def main(handle):
             print(await ingest(db, channel.id, client.iter_messages(channel, limit=20)))
 
 
-if __name__ == "__main__":
+def read_channel(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("channel", help="@username of your own demo channel")
-    asyncio.run(main(parser.parse_args().channel))
+    parser.add_argument("channel", nargs="?", help="@username of your own demo channel")
+    handle = parser.parse_args(argv).channel
+    if handle is None:
+        try:
+            handle = input("Enter your test channel username: ")
+        except EOFError:
+            parser.error("Pass the channel username on the command line.")
+    if not handle.strip():
+        parser.error("Enter a channel username.")
+    return handle.strip()
+
+
+if __name__ == "__main__":
+    asyncio.run(main(read_channel()))
