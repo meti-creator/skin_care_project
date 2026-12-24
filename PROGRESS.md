@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-24 · Channel configuration
+
+Historical ingestion reads private/channels.csv (code,username,enabled). Use yes only for authorized, privacy-safe sources because this prototype stores message text verbatim. All ten candidates default to no. Offline checks covered unavailable channels, aliases and replay.
+
 ## 2026-12-24 · Interactive importer
 
 Reproduced the missing channel argument error. The importer now prompts for a username when launched without arguments. Both offline tests passed. Live behavior remains unverified.
