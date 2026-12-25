@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-25 · Missing text and historical coverage
+
+Refreshed the read-only snapshot profile with local publication dates, text coverage and album context counts. The original snapshot has no album IDs. Future imports can fill missing IDs on replay. Four offline tests passed. No live collection ran during this step.
+
 ## 2026-12-25 · Data profiling
 
 Generated a private, aggregate CSV from the local SQLite snapshot in read-only mode. Three tests passed. Next, manually check a permitted sample of keyword matches and misses before choosing a category. Treat missing captions separately from missing prices.

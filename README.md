@@ -27,6 +27,14 @@ Run `python script/data_profiling.py` from the project root with the virtual env
 
 Each row in the database represents a message. A media album may span several messages. Price hits require a number and a currency marker. The two price percentages use all messages and nonblank messages respectively. Skincare hits use a small bilingual keyword list. Neither rule checks whether a price belongs to a specific product. Repeated text counts nonblank occurrences after the first, ignoring surrounding whitespace. The overall row also counts repeats across channels.
 
+### Reading the time range and missing text
+
+The historical importer requests up to 100 recent messages per enabled channel per run. SQLite retains previously stored keys across runs. The profile covers all stored rows. First and last dates are observed publication dates in Addis Ababa time (EAT). The CSV also preserves UTC timestamps. These dates do not establish uninterrupted coverage or a shared sampling window.
+
+Text analysis uses only nonblank rows. The report keeps media without captions separate from rows with neither text nor media. Both remain in the database with unknown prices. An album link requires a shared channel and Telegram group ID. The profiler counts uncaptioned media with text elsewhere in the same album without copying text or prices to those rows.
+
+Older snapshots lack group IDs. The next authorized import adds the column and fills missing IDs for messages encountered again. Zero confirmed links can mean metadata is unavailable. Never infer album membership from adjacent timestamps.
+
 ## Local setup
 
 Use Python 3.12. In PowerShell, run these commands from the project folder on a fresh checkout.
