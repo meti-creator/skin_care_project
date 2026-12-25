@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-25 · Data profiling
+
+Generated a private, aggregate CSV from the local SQLite snapshot in read-only mode. Three tests passed. Next, manually check a permitted sample of keyword matches and misses before choosing a category. Treat missing captions separately from missing prices.
+
 ## 2026-12-24 · Channel configuration
 
 Historical ingestion reads private/channels.csv (code,username,enabled). Use yes only for authorized, privacy-safe sources because this prototype stores message text verbatim. All ten candidates default to no. Offline checks covered unavailable channels, aliases and replay.

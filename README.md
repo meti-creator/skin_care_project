@@ -19,7 +19,13 @@ The smaller pack costs less upfront. The larger pack costs 400 ETB less per 100 
 
 ## First milestone
 
-Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate. No listings have been collected and no pipeline is running yet.
+Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate.
+
+## Profile a local snapshot
+
+Run `python script/data_profiling.py` from the project root with the virtual environment active. It reads data/telegram.db in read-only mode and writes aggregate results to data/profile.csv. Both files stay outside Git. Source numbers are assigned by sorted channel ID within this snapshot and are independent of the audit codes.
+
+Each row in the database represents a message. A media album may span several messages. Price hits require a number and a currency marker. The two price percentages use all messages and nonblank messages respectively. Skincare hits use a small bilingual keyword list. Neither rule checks whether a price belongs to a specific product. Repeated text counts nonblank occurrences after the first, ignoring surrounding whitespace. The overall row also counts repeats across channels.
 
 ## Local setup
 
