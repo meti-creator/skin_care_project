@@ -32,7 +32,18 @@ For a product, the mean equals the sum of stars times their counts divided by th
 
 To test without downloading any external data, run `python -m pytest -q tests/test_catalog.py` after installing the project dependencies. The test builds a small fictional archive and checks reruns, invalid ratings and combined filters.
 
-### Catalog coverage
+## Explore review language
+
+Start with [the review analysis lab](research/review-analysis.md). The first command explains a fictional sentence offline. The second streams the local ZIP and reports English phrase matches for one reviewer group.
+
+```powershell
+python script/review_analysis.py --text "No white cast, but it feels greasy."
+python script/review_analysis.py --product P454380 --skin oily --tone deep
+```
+
+These are exploratory rules. A phrase can refer to a different product, and an unrecognized phrase can hide a real opinion. The counts do not change any product rankings. The product report prints aggregates and stores no review bodies.
+
+## Catalog coverage
 
 | Metric | Version 2 |
 | --- | ---: |

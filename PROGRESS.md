@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-28 · Aspect-based sentiment analysis
+
+Added an English phrase baseline and a lab covering negation, mixed opinions, precision and recall. For P454380 with oily skin and deep tone, 35 of 36 reviews had text. The rules recognized at least one aspect in 25. Accuracy on real reviews is unmeasured. Verified all eight lab examples and all 19 tests. Next, label an independent review sample before tuning the rules.
+
 ## 2026-12-28 · Product ranking and skin type comparisons
 
 Added skin type breakdowns and conservative 95% intervals for the mean star rating. Search now defaults to the lower confidence bound with optional mean and count sorts. Verified the oily and deep sunscreen search and the P454380 breakdown on the local catalog. Seven tests passed. The observed skin type averages were close and their intervals overlapped.
