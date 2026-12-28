@@ -1,5 +1,15 @@
 # Progress
 
+## Resume here · 2026-12-28
+
+We paused during review analysis after covering Bag of Words, n-grams, vectorization and TF-IDF. Meti is ready to move on.
+
+**Next lesson — cosine similarity.** Open `script/text_features.py` and run the example below. Start with how `classify()` compares the review with labeled examples and why word pairs break the tie. No TF-IDF recap needed.
+
+```powershell
+python script/text_features.py --text "This sunscreen feels smooth, not greasy."
+```
+
 ## 2026-12-28 · From text to features
 
 Built a standalone exercise on tokenization, word counts, adjacent word pairs, TF-IDF and nearest-neighbor classification. Six fictional reviews illustrate how word order changes the prediction. The example uses no external data and has no effect on the product rankings.
