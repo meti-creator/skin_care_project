@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-27 · Global catalog and reviews
+
+Imported the March 2023 Sephora v2 snapshot into a separate local SQLite catalog. All 1,094,411 review rows matched skincare products with valid ratings. Kept 69 products without reviews. Verified a combined skin-type and tone search, SQLite integrity and five automated tests. The archive and database are ignored by Git. Next, check exact variants when matching a small sample of local offers and avoid combining potentially overlapping reviews across sizes.
+
 ## 2026-12-25 · Missing text and historical coverage
 
 Refreshed the read-only snapshot profile with local publication dates, text coverage and album context counts. The original snapshot has no album IDs. Future imports can fill missing IDs on replay. Four offline tests passed. No live collection ran during this step.

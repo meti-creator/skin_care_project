@@ -1,10 +1,38 @@
 # Ethiopian Skincare Price & Trust
 
-Meti Assefa · Data engineering portfolio project · Phase 0, source research
+Meti Assefa · Data engineering portfolio project · Phase 2, product catalog and reviews
 
 **Can a shopper in Addis Ababa compare prices for the same sunscreen across sellers and see how reviewers with oily skin rated it?**
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
+
+## Search the review catalog
+
+The catalog works independently of Telegram. Use Python 3.12 and download version 2 of [Nady Inky’s Sephora Products and Skincare Reviews](https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews/versions/2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Save the ZIP as `data/sephora-v2.zip` without extracting it. From the project root, run the first command once, then change the filters on the second.
+
+```powershell
+python script/catalog.py --build
+python script/catalog.py --query sunscreen --skin oily --tone deep --minimum 5
+```
+
+The importer filters the March 2023 catalog to skincare, normalizes reviewer labels, and aggregates 1–5 star review counts into `data/catalog.db`. It retains unrated products in the products table. The search shows rated products only, ordered by matching review count. Remove either reviewer filter to broaden the group. The minimum is a display threshold, not a statistical guarantee.
+
+For a product, the mean equals the sum of stars times their counts divided by the total count. A missing skin type or tone is labeled unknown. Each row counts as a review, so totals need not equal unique people. A rating reflects a reviewer's experience. The dataset alone cannot establish skin suitability, current formulas or Ethiopian availability.
+
+To test without downloading any external data, run `python -m pytest -q tests/test_catalog.py` after installing the project dependencies. The test builds a small fictional archive and checks reruns, invalid ratings and combined filters.
+
+### Catalog coverage
+
+| Metric | Version 2 |
+| --- | ---: |
+| Skincare products | 2,420 |
+| Brands | 143 |
+| Products with ratings | 2,351 |
+| Products with an ingredients field populated | 2,286 |
+| Review rows | 1,094,411 |
+| Reviews with both skin fields populated | 918,590 |
+
+These are counts from the local import. Source labels are retained, including uncommon or ambiguous terms. Mini and full-size products can have separate IDs and potentially overlapping reviews. Avoid adding their counts together to estimate unique reviewers.
 
 ## What makes two offers comparable?
 
