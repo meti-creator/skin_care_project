@@ -1,10 +1,49 @@
 # Ethiopian Skincare Price & Trust
 
-Meti Assefa · Data engineering portfolio project · Phase 0, source research
+Meti Assefa · Data engineering portfolio project · Phase 2, product catalog and reviews
 
 **Can a shopper in Addis Ababa compare prices for the same sunscreen across sellers and see how reviewers with oily skin rated it?**
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
+
+## Search the review catalog
+
+The catalog works independently of Telegram. Use Python 3.12 and download version 2 of [Nady Inky’s Sephora Products and Skincare Reviews](https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews/versions/2) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Save the ZIP as `data/sephora-v2.zip` without extracting it. From the project root, run the first command once, then change the filters on the second.
+
+```powershell
+python script/catalog.py --build
+python script/catalog.py --query sunscreen --skin oily --tone deep --minimum 5
+python script/catalog.py --breakdown P454380
+```
+
+The importer filters the March 2023 catalog to skincare, normalizes reviewer labels, and aggregates 1–5 star review counts into `data/catalog.db`. It retains unrated products in the products table. The search shows rated products only. Remove either reviewer filter to broaden the group. The minimum applies to the number of matching reviews for each result.
+
+### How to read the ranking
+
+Search defaults to `--rank confidence`. It ranks products by the lower end of a conservative 95% confidence interval for their mean stars. Use `--rank mean` for the observed average or `--rank count` for popularity. The search scores all eligible products before selecting ten. Ties use review count, then product ID.
+
+For example, in the oily and deep sunscreen search above, a 4.67 average from 36 reviews has a lower bound of 3.76. A 4.80 average from five reviews has a lower bound of 2.37. The larger group ranks higher in this comparison. Both averages remain visible.
+
+Use `--breakdown PRODUCT_ID` to compare reported skin types in descending order of their observed means. Missing skin types appear last. Optionally add `--tone deep` or `--minimum 10`. Positive shares count four or five stars, negative shares count one or two and three-star reviews remain in the denominator.
+
+For a 1–5 rating, the mean equals one plus the four shares reaching at least 2, 3, 4 and 5 stars. The [Dvoretzky–Kiefer–Wolfowitz confidence band](https://stat.cmu.edu/~larry/%3Dstat700/Lecture13.pdf#page=2) gives each share a simultaneous margin of `sqrt(log(40) / (2 * n))` for a group with n reviews. Clip each endpoint to [0, 1], then sum the lower or upper endpoints and add one. These intervals assume independent, identically distributed reviews within a group. They cover individual groups without adjusting for comparisons across products. Selection bias, repeated reviewers and overlapping product variants can limit interpretation.
+
+For a product, the mean equals the sum of stars times their counts divided by the total count. A missing skin type or tone is labeled unknown. Each row counts as a review, so totals need not equal unique people. A rating reflects a reviewer's experience. The dataset alone cannot establish skin suitability, current formulas or Ethiopian availability.
+
+To test without downloading any external data, run `python -m pytest -q tests/test_catalog.py` after installing the project dependencies. The test builds a small fictional archive and checks reruns, invalid ratings and combined filters.
+
+### Catalog coverage
+
+| Metric | Version 2 |
+| --- | ---: |
+| Skincare products | 2,420 |
+| Brands | 143 |
+| Products with ratings | 2,351 |
+| Products with an ingredients field populated | 2,286 |
+| Review rows | 1,094,411 |
+| Reviews with both skin fields populated | 918,590 |
+
+These are counts from the local import. Source labels are retained, including uncommon or ambiguous terms. Mini and full-size products can have separate IDs and potentially overlapping reviews. Avoid adding their counts together to estimate unique reviewers.
 
 ## What makes two offers comparable?
 
@@ -19,7 +58,21 @@ The smaller pack costs less upfront. The larger pack costs 400 ETB less per 100 
 
 ## First milestone
 
-Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate. No listings have been collected and no pipeline is running yet.
+Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate.
+
+## Profile a local snapshot
+
+Run `python script/data_profiling.py` from the project root with the virtual environment active. It reads data/telegram.db in read-only mode and writes aggregate results to data/profile.csv. Both files stay outside Git. Source numbers are assigned by sorted channel ID within this snapshot and are independent of the audit codes.
+
+Each row in the database represents a message. A media album may span several messages. Price hits require a number and a currency marker. The two price percentages use all messages and nonblank messages respectively. Skincare hits use a small bilingual keyword list. Neither rule checks whether a price belongs to a specific product. Repeated text counts nonblank occurrences after the first, ignoring surrounding whitespace. The overall row also counts repeats across channels.
+
+### Reading the time range and missing text
+
+The historical importer requests up to 100 recent messages per enabled channel per run. SQLite retains previously stored keys across runs. The profile covers all stored rows. First and last dates are observed publication dates in Addis Ababa time (EAT). The CSV also preserves UTC timestamps. These dates do not establish uninterrupted coverage or a shared sampling window.
+
+Text analysis uses only nonblank rows. The report keeps media without captions separate from rows with neither text nor media. Both remain in the database with unknown prices. An album link requires a shared channel and Telegram group ID. The profiler counts uncaptioned media with text elsewhere in the same album without copying text or prices to those rows.
+
+Older snapshots lack group IDs. The next authorized import adds the column and fills missing IDs for messages encountered again. Zero confirmed links can mean metadata is unavailable. Never infer album membership from adjacent timestamps.
 
 ## Local setup
 
@@ -42,6 +95,17 @@ Telethon will read eligible channels, pandas will summarize listings, python-dot
 ## Telegram credentials
 
 On a fresh checkout, copy `.env.example` to `.env` if it does not already exist. Follow [Telegram's app registration guide](https://core.telegram.org/api/obtaining_api_id) and put the numeric API ID and API hash in `.env`. Keep login codes and passwords out of both files. Keep session files private.
+
+## Telegram ingestion demo
+
+In your own test broadcast channel with a username, publish a synthetic text post such as `DEMO P001 1500 birr`. Replace the example handle below with yours.
+
+```powershell
+.\.venv\Scripts\python.exe script/ingest.py "@your_demo_channel"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_ingest.py
+```
+
+The importer scans the latest 20 messages once. It accepts plain, original demo posts with a P code, three digits and a positive whole price up to 99999 in birr, ETB or ብር. It stores structured observations in data/demo.db. Rerun to check duplicate counts. Only edits observed during a scan can be recorded.
 
 ## How the demo will be evaluated
 

@@ -1,5 +1,33 @@
 # Progress
 
+## 2026-12-28 · Product ranking and skin type comparisons
+
+Added skin type breakdowns and conservative 95% intervals for the mean star rating. Search now defaults to the lower confidence bound with optional mean and count sorts. Verified the oily and deep sunscreen search and the P454380 breakdown on the local catalog. Seven tests passed. The observed skin type averages were close and their intervals overlapped.
+
+## 2026-12-27 · Global catalog and reviews
+
+Imported the March 2023 Sephora v2 snapshot into a separate local SQLite catalog. All 1,094,411 review rows matched skincare products with valid ratings. Kept 69 products without reviews. Verified a combined skin-type and tone search, SQLite integrity and five automated tests. The archive and database are ignored by Git. Next, check exact variants when matching a small sample of local offers and avoid combining potentially overlapping reviews across sizes.
+
+## 2026-12-25 · Missing text and historical coverage
+
+Refreshed the read-only snapshot profile with local publication dates, text coverage and album context counts. The original snapshot has no album IDs. Future imports can fill missing IDs on replay. Four offline tests passed. No live collection ran during this step.
+
+## 2026-12-25 · Data profiling
+
+Generated a private, aggregate CSV from the local SQLite snapshot in read-only mode. Three tests passed. Next, manually check a permitted sample of keyword matches and misses before choosing a category. Treat missing captions separately from missing prices.
+
+## 2026-12-24 · Channel configuration
+
+Historical ingestion reads private/channels.csv (code,username,enabled). Use yes only for authorized, privacy-safe sources because this prototype stores message text verbatim. All ten candidates default to no. Offline checks covered unavailable channels, aliases and replay.
+
+## 2026-12-24 · Interactive importer
+
+Reproduced the missing channel argument error. The importer now prompts for a username when launched without arguments. Both offline tests passed. Live behavior remains unverified.
+
+## 2026-12-24 · Telegram ingestion demo
+
+Added a bounded import from an owner-created test channel to SQLite. Offline replay, changed price, channel isolation and invalid input checks passed. Live import is untested. Seller ingestion remains pending source review.
+
 ## Channel lookup
 
 Updated telegram_connection.py to look up one broadcast channel and disconnect automatically. Five offline cases passed, covering a channel, a user, a supergroup, a failed lookup and empty input.
