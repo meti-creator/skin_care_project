@@ -13,9 +13,20 @@ The catalog works independently of Telegram. Use Python 3.12 and download versio
 ```powershell
 python script/catalog.py --build
 python script/catalog.py --query sunscreen --skin oily --tone deep --minimum 5
+python script/catalog.py --breakdown P454380
 ```
 
-The importer filters the March 2023 catalog to skincare, normalizes reviewer labels, and aggregates 1–5 star review counts into `data/catalog.db`. It retains unrated products in the products table. The search shows rated products only, ordered by matching review count. Remove either reviewer filter to broaden the group. The minimum is a display threshold, not a statistical guarantee.
+The importer filters the March 2023 catalog to skincare, normalizes reviewer labels, and aggregates 1–5 star review counts into `data/catalog.db`. It retains unrated products in the products table. The search shows rated products only. Remove either reviewer filter to broaden the group. The minimum applies to the number of matching reviews for each result.
+
+### How to read the ranking
+
+Search defaults to `--rank confidence`. It ranks products by the lower end of a conservative 95% confidence interval for their mean stars. Use `--rank mean` for the observed average or `--rank count` for popularity. The search scores all eligible products before selecting ten. Ties use review count, then product ID.
+
+For example, in the oily and deep sunscreen search above, a 4.67 average from 36 reviews has a lower bound of 3.76. A 4.80 average from five reviews has a lower bound of 2.37. The larger group ranks higher in this comparison. Both averages remain visible.
+
+Use `--breakdown PRODUCT_ID` to compare reported skin types in descending order of their observed means. Missing skin types appear last. Optionally add `--tone deep` or `--minimum 10`. Positive shares count four or five stars, negative shares count one or two and three-star reviews remain in the denominator.
+
+For a 1–5 rating, the mean equals one plus the four shares reaching at least 2, 3, 4 and 5 stars. The [Dvoretzky–Kiefer–Wolfowitz confidence band](https://stat.cmu.edu/~larry/%3Dstat700/Lecture13.pdf#page=2) gives each share a simultaneous margin of `sqrt(log(40) / (2 * n))` for a group with n reviews. Clip each endpoint to [0, 1], then sum the lower or upper endpoints and add one. These intervals assume independent, identically distributed reviews within a group. They cover individual groups without adjusting for comparisons across products. Selection bias, repeated reviewers and overlapping product variants can limit interpretation.
 
 For a product, the mean equals the sum of stars times their counts divided by the total count. A missing skin type or tone is labeled unknown. Each row counts as a review, so totals need not equal unique people. A rating reflects a reviewer's experience. The dataset alone cannot establish skin suitability, current formulas or Ethiopian availability.
 

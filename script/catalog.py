@@ -2,9 +2,11 @@
 import argparse
 import csv
 import io
+import math
 import sqlite3
 from collections import Counter
 from contextlib import closing
+from dataclasses import dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -79,40 +81,113 @@ def build(archive_path, database):
     return dict(stats)
 
 
-def search(database, query="", skin=None, tone=None, minimum=1):
+@dataclass(frozen=True)
+class Rating:
+    total: int
+    mean: float
+    lower: float
+    upper: float
+    positive: float
+    negative: float
+
+
+def summarize(counts):
+    """Summarize counts for stars 1 through 5, with a 95% DKW interval."""
+    total = sum(counts)
+    if len(counts) != 5 or min(counts) < 0 or total <= 0:
+        raise ValueError("Expected five nonnegative star counts with at least one review")
+    mean = sum(stars * n for stars, n in enumerate(counts, 1)) / total
+    # Mean stars = 1 + P(stars >= 2) + ... + P(stars >= 5).
+    # A single confidence band covers all four probabilities together.
+    margin = math.sqrt(math.log(2 / 0.05) / (2 * total))
+    shares = [sum(counts[i:]) / total for i in range(1, 5)]
+    lower = 1 + sum(max(0, p - margin) for p in shares)
+    upper = 1 + sum(min(1, p + margin) for p in shares)
+    return Rating(total, mean, lower, upper, sum(counts[3:]) / total, sum(counts[:2]) / total)
+
+
+def ranked_products(database, query="", skin=None, tone=None, minimum=1, rank="confidence"):
+    """Score every eligible product before limiting the results."""
     with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
-        return db.execute("""
-            SELECT p.product_id, p.brand, p.name,
-                   round(sum(stars * reviews) * 1.0 / sum(reviews), 2) AS mean_rating,
-                   sum(reviews) AS total
+        rows = db.execute("""
+            SELECT p.product_id, p.brand, p.name, stars, sum(reviews)
             FROM products p JOIN rating_counts USING (product_id)
             WHERE instr(lower(p.brand || ' ' || p.name || ' ' || coalesce(subcategory,'')
                              || ' ' || coalesce(product_type,'')), lower(:query)) > 0
               AND (:skin IS NULL OR skin_type = lower(:skin))
               AND (:tone IS NULL OR skin_tone = lower(:tone))
-            GROUP BY p.product_id
-            HAVING sum(reviews) >= :minimum
-            ORDER BY total DESC, p.product_id LIMIT 10
-        """, dict(query=query, skin=skin, tone=tone, minimum=minimum)).fetchall()
+            GROUP BY p.product_id, stars
+        """, dict(query=query, skin=skin, tone=tone))
+        groups = {}
+        for pid, brand, name, stars, n in rows:
+            groups.setdefault((pid, brand, name), [0] * 5)[stars - 1] = n
+
+    results = [(*key, summarize(counts)) for key, counts in groups.items()
+               if sum(counts) >= minimum]
+    metric = {"confidence": "lower", "count": "total", "mean": "mean"}[rank]
+    results.sort(key=lambda row: (-getattr(row[3], metric), -row[3].total, row[0]))
+    return results[:10]
+
+
+def search(database, query="", skin=None, tone=None, minimum=1, rank="confidence"):
+    """Keep the original five-column search result for existing callers."""
+    return [(pid, brand, name, round(r.mean, 2), r.total)
+            for pid, brand, name, r in ranked_products(database, query, skin, tone, minimum, rank)]
+
+
+def skin_breakdown(database, product_id, tone=None, minimum=1):
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        rows = db.execute("""
+            SELECT skin_type, stars, sum(reviews)
+            FROM rating_counts
+            WHERE product_id = ? AND (? IS NULL OR skin_tone = lower(?))
+            GROUP BY skin_type, stars
+        """, (product_id.upper(), tone, tone))
+        groups = {}
+        for skin, stars, n in rows:
+            groups.setdefault(skin, [0] * 5)[stars - 1] = n
+    results = [(skin, summarize(counts)) for skin, counts in groups.items()
+               if sum(counts) >= minimum]
+    return sorted(results, key=lambda row: (row[0] == "unknown", -row[1].mean, row[0]))
+
+
+def describe(r):
+    return (f"{r.mean:.2f}/5 | {r.total:,} reviews | 95% CI [{r.lower:.2f}, {r.upper:.2f}]"
+            f" | 4-5 stars {r.positive:.1%} | 1-2 stars {r.negative:.1%}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="Rebuild from the local archive")
-    parser.add_argument("--query", default="")
-    parser.add_argument("--skin")
+    parser.add_argument("--query", help="Search brand, product or category")
+    parser.add_argument("--skin", help="Filter by skin type")
     parser.add_argument("--tone")
     parser.add_argument("--minimum", type=int, default=1)
+    parser.add_argument("--rank", choices=["confidence", "mean", "count"],
+                        help="Sort by lower 95%% bound (default), mean stars or review count")
+    parser.add_argument("--breakdown", metavar="PRODUCT_ID", help="Compare skin types by mean rating")
     args = parser.parse_args()
+    if args.minimum < 1:
+        parser.error("--minimum must be at least 1")
+    if args.breakdown and (args.query or args.skin or args.rank):
+        parser.error("--breakdown supports --tone and --minimum, not --query, --skin or --rank")
     if args.build:
         if not ARCHIVE.exists():
             parser.error(f"Save the Kaggle archive as {ARCHIVE}")
         print(build(ARCHIVE, DATABASE))
     if not DATABASE.exists():
         parser.error("Build the catalog first with --build")
-    results = search(DATABASE, args.query, args.skin, args.tone, args.minimum)
-    print("Sephora reviews | March 2023 dataset | up to 10 products by review count")
-    for pid, brand, name, score, total in results:
-        print(f"{pid} | {brand} - {name} | {score:.2f}/5 from {total} reviews")
+    print("Sephora reviews | March 2023 dataset")
+    if args.breakdown:
+        results = skin_breakdown(DATABASE, args.breakdown, args.tone, args.minimum)
+        print(f"{args.breakdown.upper()} | Skin types by mean rating | unknown shown separately")
+        for skin, rating in results:
+            print(f"{skin:12} | {describe(rating)}")
+    else:
+        rank = args.rank or "confidence"
+        results = ranked_products(DATABASE, args.query or "", args.skin, args.tone, args.minimum, rank)
+        print(f"Up to 10 products | rank: {rank} (confidence uses the lower 95% bound)")
+        for pid, brand, name, rating in results:
+            print(f"{pid} | {brand} - {name} | {describe(rating)}")
     if not results:
-        print("No rated products matched these filters.")
+        print("No reviews matched these filters.")

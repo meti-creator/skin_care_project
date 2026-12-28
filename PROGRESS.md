@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-28 · Product ranking and skin type comparisons
+
+Added skin type breakdowns and conservative 95% intervals for the mean star rating. Search now defaults to the lower confidence bound with optional mean and count sorts. Verified the oily and deep sunscreen search and the P454380 breakdown on the local catalog. Seven tests passed. The observed skin type averages were close and their intervals overlapped.
+
 ## 2026-12-27 · Global catalog and reviews
 
 Imported the March 2023 Sephora v2 snapshot into a separate local SQLite catalog. All 1,094,411 review rows matched skincare products with valid ratings. Kept 69 products without reviews. Verified a combined skin-type and tone search, SQLite integrity and five automated tests. The archive and database are ignored by Git. Next, check exact variants when matching a small sample of local offers and avoid combining potentially overlapping reviews across sizes.
