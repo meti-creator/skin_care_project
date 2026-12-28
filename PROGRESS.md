@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-28 · From text to features
+
+Built a standalone exercise on tokenization, word counts, adjacent word pairs, TF-IDF and nearest-neighbor classification. Six fictional reviews illustrate how word order changes the prediction. The example uses no external data and has no effect on the product rankings.
+
 ## 2026-12-28 · Aspect-based sentiment analysis
 
 Added an English phrase baseline and a lab covering negation, mixed opinions, precision and recall. For P454380 with oily skin and deep tone, 35 of 36 reviews had text. The rules recognized at least one aspect in 25. Accuracy on real reviews is unmeasured. Verified all eight lab examples and all 19 tests. Next, label an independent review sample before tuning the rules.

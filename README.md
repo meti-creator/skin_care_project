@@ -43,6 +43,19 @@ python script/review_analysis.py --product P454380 --skin oily --tone deep
 
 These are exploratory rules. A phrase can refer to a different product, and an unrecognized phrase can hide a real opinion. The counts do not change any product rankings. The product report prints aggregates and stores no review bodies.
 
+### Lab 2 · How word order changes a prediction
+
+Run both commands from the project root. They use six fictional examples, require no downloads and leave the catalog unchanged.
+
+```powershell
+python script/text_features.py --text "This sunscreen feels smooth, not greasy."
+python script/text_features.py --text "This sunscreen feels greasy, not smooth."
+```
+
+Compare the two closest examples in each run. Word counts lose the distinction between the two sentences. Adding adjacent word pairs preserves which word follows “not”. The classifier uses TF-IDF and cosine similarity to find the nearest example. Similarity measures shared wording. It cannot tell you how likely the prediction is to be correct.
+
+Try “It is expensive” and inspect why the classifier can assign an opinion about greasiness without seeing that aspect. Common words alone can produce a match. This teaching model assumes the input already discusses greasiness.
+
 ## Catalog coverage
 
 | Metric | Version 2 |
