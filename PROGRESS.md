@@ -1,5 +1,17 @@
 # Progress
 
+## 2026-12-29 · Product candidate update
+
+One new sunscreen brings the consolidated list to 23 sun-care candidates across 18 brands, plus five other leads. Verified that the private product_candidates CSV and Excel files agree. The original batch is unchanged.
+
+## 2026-12-29 · Screenshot batch 01
+
+Reviewed 24 user-provided screenshots. Recorded 22 sun-care candidates across 17 brands and five additional leads in local CSV and Excel files. No sun-care brand matched the normalized local catalog brand list. No price was visible. The files remain outside Git, and no review links were assigned. Verify uncertain labels and prioritize missing brands for review sourcing.
+
+## 2026-12-29 · Review source audit
+
+Added a read-only coverage query and evaluated potential sources in SOURCES.md. None of the checked samples established new skin-type and tone coverage for the three missing brands. No new ratings were imported. Next, seek exact-variant reviews from willing contributors or authorized brand data exports.
+
 ## 2026-12-29 · Product matching prototype
 
 Built and tested a single-listing parser and read-only cosine search. The fictional SPF 40 listing correctly favored the 20 mL mini over a higher-scoring wrong size. All 32 tests passed. Next, label a set of authorized product pairs and measure how often the correct variant appears in the first few results.
