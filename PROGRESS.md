@@ -1,14 +1,8 @@
 # Progress
 
-## Resume here · 2026-12-28
+## 2026-12-28 · Cosine similarity
 
-We paused during review analysis after covering Bag of Words, n-grams, vectorization and TF-IDF. Meti is ready to move on.
-
-**Next lesson — cosine similarity.** Open `script/text_features.py` and run the example below. Start with how `classify()` compares the review with labeled examples and why word pairs break the tie. No TF-IDF recap needed.
-
-```powershell
-python script/text_features.py --text "This sunscreen feels smooth, not greasy."
-```
+Resumed the word-pair exercise and compared a fictional 20 mL listing against the local product catalog. The closest name had the wrong size. [Lab 3](research/cosine-similarity.md) reproduces the result. Next, practice checking product size and SPF before accepting a match.
 
 ## 2026-12-28 · From text to features
 
