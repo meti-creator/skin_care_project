@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-29 · Review source audit
+
+Added a read-only coverage query and evaluated potential sources in SOURCES.md. None of the checked samples established new skin-type and tone coverage for the three missing brands. No new ratings were imported. Next, seek exact-variant reviews from willing contributors or authorized brand data exports.
+
 ## 2026-12-29 · Product matching prototype
 
 Built and tested a single-listing parser and read-only cosine search. The fictional SPF 40 listing correctly favored the 20 mL mini over a higher-scoring wrong size. All 32 tests passed. Next, label a set of authorized product pairs and measure how often the correct variant appears in the first few results.
