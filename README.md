@@ -1,10 +1,22 @@
 # Ethiopian Skincare Price & Trust
 
-Meti Assefa · Data engineering portfolio project · Phase 2, product catalog and reviews
+Meti Assefa · Data engineering portfolio project · Product catalog, reviews and matching
 
 **Can a shopper in Addis Ababa compare prices for the same sunscreen across sellers and see how reviewers with oily skin rated it?**
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
+
+## Match a product description
+
+After building the local catalog below, try this fictional listing. Omit the quoted description to enter one at a prompt.
+
+```powershell
+python script/product_matching.py "Supergoop Unseen Sunscreen SPF40 20ml Price 2500 birr" --limit 2
+```
+
+The matcher extracts metric size (mL or g), SPF including a trailing plus, PA grade and explicit ETB amounts. Amounts may include fees or older prices. It scores the remaining name words using cosine similarity. Compatible candidates appear first, followed by other suggestions in descending name similarity.
+
+The 20 mL mini fits the listing. The 73.9 mL product gets a perfect name score but conflicts on size. Missing or ambiguous sizes require review. The checks cannot verify shade, formulation, multipacks or identity. The script runs read-only and leaves the final link to a person.
 
 ## Search the review catalog
 
@@ -32,7 +44,31 @@ For a product, the mean equals the sum of stars times their counts divided by th
 
 To test without downloading any external data, run `python -m pytest -q tests/test_catalog.py` after installing the project dependencies. The test builds a small fictional archive and checks reruns, invalid ratings and combined filters.
 
-### Catalog coverage
+## Explore review language
+
+Start with [the review analysis lab](research/review-analysis.md). The first command explains a fictional sentence offline. The second streams the local ZIP and reports English phrase matches for one reviewer group.
+
+```powershell
+python script/review_analysis.py --text "No white cast, but it feels greasy."
+python script/review_analysis.py --product P454380 --skin oily --tone deep
+```
+
+These are exploratory rules. A phrase can refer to a different product, and an unrecognized phrase can hide a real opinion. The counts do not change any product rankings. The product report prints aggregates and stores no review bodies.
+
+### Lab 2 · How word order changes a prediction
+
+Run both commands from the project root. They use six fictional examples, require no downloads and leave the catalog unchanged.
+
+```powershell
+python script/text_features.py --text "This sunscreen feels smooth, not greasy."
+python script/text_features.py --text "This sunscreen feels greasy, not smooth."
+```
+
+Compare the two closest examples in each run. Word counts lose the distinction between the two sentences. Adding adjacent word pairs preserves which word follows “not”. The classifier uses TF-IDF and cosine similarity to find the nearest example. Similarity measures shared wording. It cannot tell you how likely the prediction is to be correct.
+
+Try “It is expensive” and inspect why the classifier can assign an opinion about greasiness without seeing that aspect. Common words alone can produce a match. This teaching model assumes the input already discusses greasiness.
+
+## Catalog coverage
 
 | Metric | Version 2 |
 | --- | ---: |

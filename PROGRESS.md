@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-29 · Product matching prototype
+
+Built and tested a single-listing parser and read-only cosine search. The fictional SPF 40 listing correctly favored the 20 mL mini over a higher-scoring wrong size. All 32 tests passed. Next, label a set of authorized product pairs and measure how often the correct variant appears in the first few results.
+
+## 2026-12-29 · Checking product variants
+
+Practiced size and SPF checks against the two Unseen Sunscreen sizes using fictional listings. At 20 mL and SPF 40 only the mini was compatible. Without a size both needed review. At SPF 50 both conflicted. Next, write and test a small size and SPF parser before connecting it to the name search.
+
+## 2026-12-28 · Cosine similarity
+
+Resumed the word-pair exercise and compared a fictional 20 mL listing against the local product catalog. The closest name had the wrong size. [Lab 3](research/cosine-similarity.md) reproduces the result. Next, practice checking product size and SPF before accepting a match.
+
+## 2026-12-28 · From text to features
+
+Built a standalone exercise on tokenization, word counts, adjacent word pairs, TF-IDF and nearest-neighbor classification. Six fictional reviews illustrate how word order changes the prediction. The example uses no external data and has no effect on the product rankings.
+
+## 2026-12-28 · Aspect-based sentiment analysis
+
+Added an English phrase baseline and a lab covering negation, mixed opinions, precision and recall. For P454380 with oily skin and deep tone, 35 of 36 reviews had text. The rules recognized at least one aspect in 25. Accuracy on real reviews is unmeasured. Verified all eight lab examples and all 19 tests. Next, label an independent review sample before tuning the rules.
+
 ## 2026-12-28 · Product ranking and skin type comparisons
 
 Added skin type breakdowns and conservative 95% intervals for the mean star rating. Search now defaults to the lower confidence bound with optional mean and count sorts. Verified the oily and deep sunscreen search and the P454380 breakdown on the local catalog. Seven tests passed. The observed skin type averages were close and their intervals overlapped.

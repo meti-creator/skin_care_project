@@ -16,6 +16,8 @@ Reviewed 2026-12-27. [Sephora Products and Skincare Reviews, version 2](https://
 
 The catalog keeps skincare product identifiers, brand, name, category fields, size and ingredient strings. It groups valid star ratings by product, reviewer skin type and tone. Reviewer IDs, review text and titles are omitted from SQLite. Source prices are excluded from Ethiopian price comparisons.
 
+The review analysis lab reads the same local Sephora v2 archive. Its product report evaluates English phrases in review bodies and prints grouped counts. It uses no Telegram data, external model or reviewer identifiers. Examples and tests use fictional sentences.
+
 ## Data handling
 
 [Telegram API terms, section 1.5](https://core.telegram.org/api/terms) restrict AI and machine learning uses. Keep Telegram content out of the planned LLM and embedding workflows. Review collection and reuse separately before ingestion.
