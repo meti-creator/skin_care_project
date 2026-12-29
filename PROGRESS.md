@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-29 · Product candidate update
+
+One new sunscreen brings the consolidated list to 23 sun-care candidates across 18 brands, plus five other leads. Verified that the private product_candidates CSV and Excel files agree. The original batch is unchanged.
+
 ## 2026-12-29 · Screenshot batch 01
 
 Reviewed 24 user-provided screenshots. Recorded 22 sun-care candidates across 17 brands and five additional leads in local CSV and Excel files. No sun-care brand matched the normalized local catalog brand list. No price was visible. The files remain outside Git, and no review links were assigned. Verify uncertain labels and prioritize missing brands for review sourcing.
