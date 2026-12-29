@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-29 · Checking product variants
+
+Practiced size and SPF checks against the two Unseen Sunscreen sizes using fictional listings. At 20 mL and SPF 40 only the mini was compatible. Without a size both needed review. At SPF 50 both conflicted. Next, write and test a small size and SPF parser before connecting it to the name search.
+
 ## 2026-12-28 · Cosine similarity
 
 Resumed the word-pair exercise and compared a fictional 20 mL listing against the local product catalog. The closest name had the wrong size. [Lab 3](research/cosine-similarity.md) reproduces the result. Next, practice checking product size and SPF before accepting a match.
