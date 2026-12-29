@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-29 · Screenshot batch 01
+
+Reviewed 24 user-provided screenshots. Recorded 22 sun-care candidates across 17 brands and five additional leads in local CSV and Excel files. No sun-care brand matched the normalized local catalog brand list. No price was visible. The files remain outside Git, and no review links were assigned. Verify uncertain labels and prioritize missing brands for review sourcing.
+
 ## 2026-12-29 · Review source audit
 
 Added a read-only coverage query and evaluated potential sources in SOURCES.md. None of the checked samples established new skin-type and tone coverage for the three missing brands. No new ratings were imported. Next, seek exact-variant reviews from willing contributors or authorized brand data exports.
