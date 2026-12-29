@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-29 · Product matching prototype
+
+Built and tested a single-listing parser and read-only cosine search. The fictional SPF 40 listing correctly favored the 20 mL mini over a higher-scoring wrong size. All 32 tests passed. Next, label a set of authorized product pairs and measure how often the correct variant appears in the first few results.
+
 ## 2026-12-29 · Checking product variants
 
 Practiced size and SPF checks against the two Unseen Sunscreen sizes using fictional listings. At 20 mL and SPF 40 only the mini was compatible. Without a size both needed review. At SPF 50 both conflicted. Next, write and test a small size and SPF parser before connecting it to the name search.

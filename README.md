@@ -1,10 +1,22 @@
 # Ethiopian Skincare Price & Trust
 
-Meti Assefa · Data engineering portfolio project · Phase 2, product catalog and reviews
+Meti Assefa · Data engineering portfolio project · Product catalog, reviews and matching
 
 **Can a shopper in Addis Ababa compare prices for the same sunscreen across sellers and see how reviewers with oily skin rated it?**
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
+
+## Match a product description
+
+After building the local catalog below, try this fictional listing. Omit the quoted description to enter one at a prompt.
+
+```powershell
+python script/product_matching.py "Supergoop Unseen Sunscreen SPF40 20ml Price 2500 birr" --limit 2
+```
+
+The matcher extracts metric size (mL or g), SPF including a trailing plus, PA grade and explicit ETB amounts. Amounts may include fees or older prices. It scores the remaining name words using cosine similarity. Compatible candidates appear first, followed by other suggestions in descending name similarity.
+
+The 20 mL mini fits the listing. The 73.9 mL product gets a perfect name score but conflicts on size. Missing or ambiguous sizes require review. The checks cannot verify shade, formulation, multipacks or identity. The script runs read-only and leaves the final link to a person.
 
 ## Search the review catalog
 
