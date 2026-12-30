@@ -37,6 +37,10 @@ Keep a missing rating unknown. Show overall ratings separately from subgroup res
 
 Ingredient strings and review counts come from the catalog snapshot cited above. [DermNet on moisturisers](https://dermnetnz.org/topics/emollients-and-moisturisers) describes glycerine as a humectant and dimethicone as an occlusive. The [American Academy of Dermatology sunscreen guide](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen) informs the fragrance note for sensitive skin. The notes describe ingredient functions and general considerations. Missing matches cannot establish a fragrance-free formula, and individual suitability cannot be inferred from this list.
 
+The [SQLite reference table](research/ingredient_knowledge.sql) also uses DermNet's moisturiser guide for glyceryl stearate, lanolin and urea. [DermNet's sunscreen overview, Table 2](https://dermnetnz.org/topics/topical-sunscreen-agents) provides UV filter functions and selected alternative names. The AAD guide above also covers oxybenzone. A possible ingredient function cannot establish the finished product's SPF, white cast or individual tolerability.
+
+On 2026-12-30, a spot check of the [Supergoop PLAY Everyday Lotion SPF 50 manufacturer page](https://supergoop.com/products/everyday-sunscreen) found the same four active percentages as the 5.5 fl oz catalog entry. One inactive name differed (dexpanthenol on the page, panthenol in the catalog). Keep the source strings separate. This comparison cannot verify the package sold in Ethiopia.
+
 ## Data handling
 
 [Telegram API terms, section 1.5](https://core.telegram.org/api/terms) restrict AI and machine learning uses. Keep Telegram content out of the planned LLM and embedding workflows. Review collection and reuse separately before ingestion.

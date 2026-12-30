@@ -4,7 +4,7 @@ from contextlib import closing
 
 import pytest
 
-from script.ingredients import export, parse_ingredients, product_report
+from script.ingredients import export, parse_ingredients, preference_check, product_report
 
 
 def test_ingredient_boundaries():
@@ -29,6 +29,40 @@ def test_unusable_lists(raw, status):
     assert parse_ingredients(raw) == (status, [])
 
 
+def test_preferences_match_exact_names_even_without_notes():
+    _, items = parse_ingredients("['Glycerol, Parfum, Ethylhexylglycerin, Dimethicone Crosspolymer']")
+    result = preference_check(items, [" Glycerine ", "ethylhexylglycerin"], ["fragrance", "dimethicone"])
+    assert "  Prefer glycerin: listed" in result
+    assert "  Prefer ethylhexylglycerin: listed" in result
+    assert "  Avoid fragrance: listed" in result
+    assert "  Avoid dimethicone: no exact match - verify the package" in result
+    with pytest.raises(ValueError, match="Conflicting preferences"):
+        preference_check(items, ["parfum"], ["FRAGRANCE"])
+    with pytest.raises(ValueError, match="non-empty"):
+        preference_check(items, [""], [])
+
+
+def test_evidence_export_preserves_unknown_entries_and_sources(tmp_path):
+    path = tmp_path / "sample.csv"
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.execute("CREATE TABLE products(product_id,brand,name,size,ingredients,subcategory,product_type)")
+        db.execute("INSERT INTO products VALUES ('P1','Demo','Sunscreen',NULL,?,NULL,NULL)",
+                   ("['Ethylhexyl Salicylate 5%, Unfamiliar, Benzophenone-3']",))
+        for _ in range(2):
+            assert export(db, path) == {"parsed": 1}
+    with closing(sqlite3.connect(path.with_suffix(".db"))) as kb:
+        assert kb.execute("PRAGMA foreign_key_check").fetchall() == []
+        rows = kb.execute("""SELECT original, normalized, percent, role, source
+                             FROM ingredient_report ORDER BY position""").fetchall()
+        assert len(rows) == 3
+        assert rows[0][:4] == ("Ethylhexyl Salicylate 5%", "octisalate", "5", "UV filter")
+        assert "dermnetnz.org" in rows[0][4]
+        assert rows[1] == ("Unfamiliar", "unfamiliar", None, None, None)
+        assert rows[2][1] == "oxybenzone" and "aad.org" in rows[2][4]
+        with pytest.raises(sqlite3.IntegrityError):
+            kb.execute("INSERT INTO ingredient_notes VALUES ('glycerin','a','b','aad')")
+
+
 def test_ingredient_report(tmp_path):
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE TABLE products(product_id,brand,name,size,ingredients,subcategory,product_type)")
@@ -43,6 +77,11 @@ def test_ingredient_report(tmp_path):
         assert "4.00/5 | 7 reviews" in report
         assert "Humectant" in report and "Occlusive" not in report
         assert "fragrance" not in report
+        flags = product_report(db, "p1", "oily", "deep", ["glycerin"], ["parfum"])
+        assert "Avoid fragrance: no exact match" in flags
+        assert "Research notes for 1 of 2" in flags
+        assert "4.00/5 | 7 reviews" in flags
+        assert "Unknown - no usable ingredient list" in product_report(db, "P2", avoid=["parfum"])
         assert "No matching reviews" in product_report(db, "P1", "dry")
         path = tmp_path / "test.csv"
         assert export(db, path) == {"optional section omitted": 1, "missing": 1}

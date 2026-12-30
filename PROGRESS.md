@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-30 · Ingredient knowledge base
+
+Replaced three hard-coded notes with 14 source-linked SQLite records and added exact ingredient preference checks. The export preserved all 123 sunscreen IDs and 4,063 parsed entries. Research notes matched 440 entries across 115 IDs. Six IDs lacked usable formulas and two parsed lists had no matching notes. Checked one product against the manufacturer's page and recorded a naming difference in SOURCES.md. All 41 offline tests passed. Next, compare a sample of ingredient flags with current local packaging before considering a ranking adjustment.
+
 ## 2026-12-30 · Ingredient and review report
 
 Exported 123 sunscreen candidates from the catalog. Parsed 114 lists and three more with optional sections excluded. Three were missing and three had multiple sections. Added exact ingredient notes for glycerin, dimethicone and fragrance alongside the existing reviewer statistics. Next, validate a sample against current labels before expanding the notes.
