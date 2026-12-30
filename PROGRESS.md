@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-30 · Git workflow
+
+Recorded the [project workflow](AGENTS.md) for future Codex sessions. Each new task gets a descriptive branch. Completed work goes through offline tests, a merge commit and a verified push to GitHub main.
+
 ## 2026-12-30 · SQL relationships and joins
 
 Added a [hands-on join exercise](research/ingredient-joins.sql) using the local sunscreen database. Compared ingredient rows with their optional research notes. For P454383, a left join keeps all 45 entries and an inner join returns the five with matching notes. A missing note leaves the ingredient's role unknown in our data.
