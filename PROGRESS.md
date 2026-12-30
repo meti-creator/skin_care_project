@@ -1,40 +1,14 @@
 # Progress
 
-## 2026-12-29 · Product candidate update
+## 2026-12-30 · Ingredient knowledge base
 
-One new sunscreen brings the consolidated list to 23 sun-care candidates across 18 brands, plus five other leads. Verified that the private product_candidates CSV and Excel files agree. The original batch is unchanged.
+Replaced three hard-coded notes with 14 source-linked SQLite records and added exact ingredient preference checks. The export preserved all 123 sunscreen IDs and 4,063 parsed entries. Research notes matched 440 entries across 115 IDs. Six IDs lacked usable formulas and two parsed lists had no matching notes. Checked one product against the manufacturer's page and recorded a naming difference in SOURCES.md. All 41 offline tests passed. Next, compare a sample of ingredient flags with current local packaging before considering a ranking adjustment.
 
-## 2026-12-29 · Screenshot batch 01
+## 2026-12-30 · Ingredient and review report
 
-Reviewed 24 user-provided screenshots. Recorded 22 sun-care candidates across 17 brands and five additional leads in local CSV and Excel files. No sun-care brand matched the normalized local catalog brand list. No price was visible. The files remain outside Git, and no review links were assigned. Verify uncertain labels and prioritize missing brands for review sourcing.
+Exported 123 sunscreen candidates from the catalog. Parsed 114 lists and three more with optional sections excluded. Three were missing and three had multiple sections. Added exact ingredient notes for glycerin, dimethicone and fragrance alongside the existing reviewer statistics. Next, validate a sample against current labels before expanding the notes.
 
-## 2026-12-29 · Review source audit
-
-Added a read-only coverage query and evaluated potential sources in SOURCES.md. None of the checked samples established new skin-type and tone coverage for the three missing brands. No new ratings were imported. Next, seek exact-variant reviews from willing contributors or authorized brand data exports.
-
-## 2026-12-29 · Product matching prototype
-
-Built and tested a single-listing parser and read-only cosine search. The fictional SPF 40 listing correctly favored the 20 mL mini over a higher-scoring wrong size. All 32 tests passed. Next, label a set of authorized product pairs and measure how often the correct variant appears in the first few results.
-
-## 2026-12-29 · Checking product variants
-
-Practiced size and SPF checks against the two Unseen Sunscreen sizes using fictional listings. At 20 mL and SPF 40 only the mini was compatible. Without a size both needed review. At SPF 50 both conflicted. Next, write and test a small size and SPF parser before connecting it to the name search.
-
-## 2026-12-28 · Cosine similarity
-
-Resumed the word-pair exercise and compared a fictional 20 mL listing against the local product catalog. The closest name had the wrong size. [Lab 3](research/cosine-similarity.md) reproduces the result. Next, practice checking product size and SPF before accepting a match.
-
-## 2026-12-28 · From text to features
-
-Built a standalone exercise on tokenization, word counts, adjacent word pairs, TF-IDF and nearest-neighbor classification. Six fictional reviews illustrate how word order changes the prediction. The example uses no external data and has no effect on the product rankings.
-
-## 2026-12-28 · Aspect-based sentiment analysis
-
-Added an English phrase baseline and a lab covering negation, mixed opinions, precision and recall. For P454380 with oily skin and deep tone, 35 of 36 reviews had text. The rules recognized at least one aspect in 25. Accuracy on real reviews is unmeasured. Verified all eight lab examples and all 19 tests. Next, label an independent review sample before tuning the rules.
-
-## 2026-12-28 · Product ranking and skin type comparisons
-
-Added skin type breakdowns and conservative 95% intervals for the mean star rating. Search now defaults to the lower confidence bound with optional mean and count sorts. Verified the oily and deep sunscreen search and the P454380 breakdown on the local catalog. Seven tests passed. The observed skin type averages were close and their intervals overlapped.
+Restored the two helper functions needed by the offline album tests while keeping the single-channel prompt. All 39 tests passed.
 
 ## 2026-12-27 · Global catalog and reviews
 
@@ -85,5 +59,5 @@ CH01 had 20 product posts and zero non-product posts. The reviewer clarified tha
 ## 2026-12-22 · Phase 0
 
 Created the local repository, preserved the roadmap and designed a manual channel audit. The first decision is whether enough sellers list the same identifiable products with clear prices. Source permissions and catalog coverage remain unverified.
-
+111
 Next session, check one channel's rules and pilot the audit on up to 20 posts. Record one difficult pricing example in your own words without identifying details.

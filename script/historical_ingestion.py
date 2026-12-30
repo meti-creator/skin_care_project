@@ -1,5 +1,4 @@
 import asyncio
-import csv
 import os
 import sqlite3
 from contextlib import closing
@@ -7,8 +6,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from telethon import TelegramClient
-from telethon.errors import FloodWaitError, RPCError
-from telethon.tl.types import Channel
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,34 +28,6 @@ def prepare_schema(conn):
     columns = {row[1] for row in conn.execute("PRAGMA table_info(telegram_messages)")}
     if "grouped_id" not in columns:
         conn.execute("ALTER TABLE telegram_messages ADD COLUMN grouped_id TEXT")
-
-
-def enabled_channels(path):
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(dict.fromkeys(
-            row["username"].strip().lower()
-            for row in csv.DictReader(file)
-            if row["enabled"].strip().lower() == "yes" and row["username"].strip()
-        ))
-
-
-async def collect(client, conn, usernames):
-    seen = set()
-    for username in usernames:
-        try:
-            channel = await client.get_entity(username)
-            if not isinstance(channel, Channel) or not channel.broadcast:
-                print(username, "skipped: not a broadcast channel")
-                continue
-            if channel.id in seen:
-                continue
-            with conn:
-                await save_history(client, conn, channel)
-            seen.add(channel.id)
-        except FloodWaitError as error:
-            raise SystemExit(f"Telegram rate limit. Retry after {error.seconds}s.") from None
-        except (ValueError, RPCError) as error:
-            print(username, "skipped:", type(error).__name__)
 
 
 async def save_history(client, conn, channel):
@@ -119,17 +88,17 @@ async def save_history(client, conn, channel):
 
 
 async def main():
-    path = ROOT / "private" / "channels.csv"
-    if not path.exists() or not (usernames := enabled_channels(path)):
-        print("No channels enabled. Set enabled to yes in private/channels.csv.")
-        return
     load_dotenv(ROOT / ".env")
-    (ROOT / "data").mkdir(exist_ok=True)
-    async with TelegramClient(str(ROOT / "skincare"), int(os.environ["TELEGRAM_API_ID"]),
-                              os.environ["TELEGRAM_API_HASH"]) as client:
-        with closing(sqlite3.connect(ROOT / "data" / "telegram.db")) as conn:
+    api_id = int(os.environ["TELEGRAM_API_ID"])
+    api_hash = os.environ["TELEGRAM_API_HASH"]
+    username = input("Enter channel username: ").strip()
+
+    async with TelegramClient(str(ROOT / "skincare"), api_id, api_hash) as client:
+        channel = await client.get_entity(username)
+        (ROOT / "data").mkdir(exist_ok=True)
+        with closing(sqlite3.connect(ROOT / "data" / "telegram.db")) as conn, conn:
             prepare_schema(conn)
-            await collect(client, conn, usernames)
+            await save_history(client, conn, channel)
 
 
 if __name__ == "__main__":

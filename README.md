@@ -6,6 +6,31 @@ Meti Assefa · Data engineering portfolio project · Product catalog, reviews an
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
 
+## Compare ingredients with reviewer ratings
+
+After building the review catalog, run these commands. The first checks a product against two example preferences and shows matching review statistics. The second refreshes `data/sunscreen_ingredients.csv` and `data/sunscreen_ingredients.db` for all sunscreen candidates. Both read the March 2023 catalog without changing it.
+
+```powershell
+python script/ingredients.py --product P454383 --skin oily --tone deep --prefer glycerin --avoid fragrance
+python script/ingredients.py --export
+```
+
+The skin filters apply to reviews only. The ingredient list belongs to the catalog product. The parser keeps the ingredient order, labels and percentages where available. For example, it keeps the comma in 1,2-Hexanediol and attaches a standalone percentage to the preceding ingredient. Normalization handles selected aliases such as Parfum and Fragrance. It does not establish chemical equivalence for arbitrary names.
+
+Repeat `--prefer` or `--avoid` for additional ingredients. Quote names containing spaces. Both flags check exact normalized names, including names without research notes. A missing match cannot establish that a product is free of an ingredient. Multiple sections need manual review because they can describe several formulas. The parser excludes optional ingredients after “may contain”. Check the current package before relying on a match.
+
+The [SQLite knowledge base](research/ingredient_knowledge.sql) stores 14 curated notes with source links and dates. The `ingredient_report` view uses `LEFT JOIN` to keep unfamiliar ingredients and a status row for every product with an unusable formula. The report shows research coverage separately from review ratings. Neither notes nor preferences change the ranking.
+
+Try this query in `data/sunscreen_ingredients.db` to see how many entries have a research note for each product. A missing formula has zero entries and a status explaining why. Edit the SQL source and rerun the export to update the generated database.
+
+```sql
+SELECT product_id, parse_status, COUNT(position) AS entries,
+       COUNT(research_note) AS entries_with_notes
+FROM ingredient_report
+GROUP BY product_id, parse_status
+ORDER BY product_id;
+```
+
 ## Match a product description
 
 After building the local catalog below, try this fictional listing. Omit the quoted description to enter one at a prompt.
