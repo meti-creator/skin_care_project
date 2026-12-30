@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-12-30 · Ingredient and review report
+
+Exported 123 sunscreen candidates from the catalog. Parsed 114 lists and three more with optional sections excluded. Three were missing and three had multiple sections. Added exact ingredient notes for glycerin, dimethicone and fragrance alongside the existing reviewer statistics. Next, validate a sample against current labels before expanding the notes.
+
+Restored the two helper functions needed by the offline album tests while keeping the single-channel prompt. All 39 tests passed.
+
 ## 2026-12-27 · Global catalog and reviews
 
 Imported the March 2023 Sephora v2 snapshot into a separate local SQLite catalog. All 1,094,411 review rows matched skincare products with valid ratings. Kept 69 products without reviews. Verified a combined skin-type and tone search, SQLite integrity and five automated tests. The archive and database are ignored by Git. Next, check exact variants when matching a small sample of local offers and avoid combining potentially overlapping reviews across sizes.

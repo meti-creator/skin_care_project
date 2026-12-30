@@ -33,6 +33,10 @@ Prioritize exact variants missing from this snapshot. Three leads are [Beauty of
 
 Keep a missing rating unknown. Show overall ratings separately from subgroup results. Never infer reviewer traits from product marketing. Preserve source identifiers and check for cross-posted reviews before combining sources.
 
+## Ingredient notes · 2026-12-30
+
+Ingredient strings and review counts come from the catalog snapshot cited above. [DermNet on moisturisers](https://dermnetnz.org/topics/emollients-and-moisturisers) describes glycerine as a humectant and dimethicone as an occlusive. The [American Academy of Dermatology sunscreen guide](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/choosing-right-sunscreen) informs the fragrance note for sensitive skin. The notes describe ingredient functions and general considerations. Missing matches cannot establish a fragrance-free formula, and individual suitability cannot be inferred from this list.
+
 ## Data handling
 
 [Telegram API terms, section 1.5](https://core.telegram.org/api/terms) restrict AI and machine learning uses. Keep Telegram content out of the planned LLM and embedding workflows. Review collection and reuse separately before ingestion.

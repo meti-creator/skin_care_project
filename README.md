@@ -6,6 +6,19 @@ Meti Assefa · Data engineering portfolio project · Product catalog, reviews an
 
 The planned demo will connect local offers in Ethiopian birr with product reviews grouped by skin type. Global ratings will be labeled by source and shown with review counts. They cannot stand in for Ethiopian buyers' experiences.
 
+## Compare ingredients with reviewer ratings
+
+After building the review catalog, run these commands. The first shows the formula and matching review statistics for a single product. The second exports sunscreen candidates to `data/sunscreen_ingredients.csv`. Both use the local March 2023 snapshot in read-only mode.
+
+```powershell
+python script/ingredients.py --product P454383 --skin oily --tone deep
+python script/ingredients.py --export
+```
+
+The skin filters apply to reviews only. The ingredient list belongs to the catalog product. The parser keeps the ingredient order, labels and percentages where available. For example, it keeps the comma in 1,2-Hexanediol and attaches a standalone percentage to the preceding ingredient. Normalization handles selected aliases such as Parfum and Fragrance. It does not establish chemical equivalence for arbitrary names.
+
+The export has one row per ingredient entry and a status row for products with no usable list. Multiple sections need manual review because they can describe several formulas. Optional ingredients after “may contain” are excluded. A parsed row still needs validation against the current package. Research notes cover three named ingredients only and never affect product rankings.
+
 ## Match a product description
 
 After building the local catalog below, try this fictional listing. Omit the quoted description to enter one at a prompt.
