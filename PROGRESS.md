@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-30 · SQL relationships and joins
+
+Added a [hands-on join exercise](research/ingredient-joins.sql) using the local sunscreen database. Compared ingredient rows with their optional research notes. For P454383, a left join keeps all 45 entries and an inner join returns the five with matching notes. A missing note leaves the ingredient's role unknown in our data.
+
 ## 2026-12-30 · Ingredient knowledge base
 
 Replaced three hard-coded notes with 14 source-linked SQLite records and added exact ingredient preference checks. The export preserved all 123 sunscreen IDs and 4,063 parsed entries. Research notes matched 440 entries across 115 IDs. Six IDs lacked usable formulas and two parsed lists had no matching notes. Checked one product against the manufacturer's page and recorded a naming difference in SOURCES.md. All 41 offline tests passed. Next, compare a sample of ingredient flags with current local packaging before considering a ranking adjustment.
