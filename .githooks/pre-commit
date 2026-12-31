@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# Git may use environment overrides instead of the repository settings.
+for field in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT
+do
+    identity=$(git var "$field")
+    case "$(printf '%s' "$identity" | tr '[:upper:]' '[:lower:]')" in
+        "your name <"*|*"@example.com>"*|*"@example.org>"*|*"@example.net>"*)
+            echo "Placeholder Git identity detected in $field." >&2
+            echo "Set user.name and a GitHub-linked user.email with git config --local." >&2
+            exit 1
+            ;;
+    esac
+done
