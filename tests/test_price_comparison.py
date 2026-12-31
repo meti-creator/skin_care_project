@@ -1,15 +1,16 @@
 import sqlite3
 from contextlib import closing
-from pathlib import Path
+from io import StringIO
 
 import pytest
+
+from script.price_comparison import SCHEMA, compare, report
 
 
 @pytest.fixture
 def db():
-    schema = Path(__file__).resolve().parents[1] / "script" / "price_comparison.sql"
     with closing(sqlite3.connect(":memory:")) as connection:
-        connection.executescript(schema.read_text(encoding="utf-8"))
+        connection.executescript(SCHEMA.read_text(encoding="utf-8"))
         yield connection
 
 
@@ -38,3 +39,32 @@ def test_compare_only_like_units_and_variants(db):
 def test_invalid_offers_are_rejected(db, size, unit, price):
     with pytest.raises(sqlite3.IntegrityError):
         db.execute("INSERT INTO offers VALUES ('A', 'shop', ?, ?, ?)", (size, unit, price))
+
+
+HEADER = "variant_id,seller,size,unit,price_etb\n"
+
+
+def test_csv_report_orders_by_unit_price_and_keeps_incomplete_rows():
+    offers = StringIO(HEADER + 'A,"Shop, one",50,mL,1500\nA,B,75,ml,1950\n'
+                      'A,C,25,ml,\nA,D,,,1000\n')
+    lines = list(report(compare(offers)))
+    assert lines[1:] == [
+        "A | B | 75 ml | 1,950.00 | 2,600.00 / 100 ml | 1",
+        "A | Shop, one | 50 ml | 1,500.00 | 3,000.00 / 100 ml | 2",
+        "A | C | 25 ml | unknown | unknown | -",
+        "A | D | unknown | 1,000.00 | unknown | -",
+    ]
+
+
+@pytest.mark.parametrize("bad_row", [
+    "A,shop,20,g,nan", "A,shop,inf,g,3000", "A,shop,50,ml,0", "A,shop,,ml,1500",
+    "A,shop,25,oz,1000", "A,shop,25,ml,1,500", ",shop,50,ml,500",
+])
+def test_bad_csv_row_reports_line_number(bad_row):
+    with pytest.raises(ValueError, match="CSV line 3"):
+        compare(StringIO(HEADER + "A,shop,20,g,900\n" + bad_row))
+
+
+def test_missing_header():
+    with pytest.raises(ValueError, match="header"):
+        compare(StringIO("A,shop,20,g,900\n"))
