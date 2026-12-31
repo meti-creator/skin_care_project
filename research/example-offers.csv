@@ -1,0 +1,5 @@
+variant_id,seller,size,unit,price_etb
+demo-spf50,Shop A,50,ml,1500
+demo-spf50,Shop B,75,ml,1950
+demo-spf50,Shop C,50,ml,
+demo-spf50,Shop D,,,1200

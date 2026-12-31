@@ -117,6 +117,25 @@ Imagine two fictional posts for the same formula.
 
 The smaller pack costs less upfront. The larger pack costs 400 ETB less per 100 ml. If the size is missing, the pack price still matters, but the unit price stays unknown. Different formulas or SPF variants should be compared separately.
 
+### Try the offline price comparison
+
+Run these commands from the project folder in PowerShell with the virtual environment active. Both examples use fictional data and work without Telegram or the review catalog.
+
+```powershell
+python -m sqlite3 :memory: (Get-Content -Raw research/missing-prices.sql)
+python script/price_comparison.py research/example-offers.csv
+```
+
+The [SQL exercise](research/missing-prices.sql) counts five listings, three known prices and two missing prices. The average of the three known prices is 2,433.33 ETB. In the separate [comparison example](research/example-offers.csv), Shop B ranks first at 2,600 ETB per 100 ml. Shops C and D stay visible without a rank because one lacks a price and the other lacks a size.
+
+For a private comparison, copy the CSV into `private/` and replace the examples with reviewed offers from the same time period. Use one row per offer and keep the header unchanged.
+
+- Assign the same `variant_id` only after checking the brand, formula, SPF, tint and other variant details. Pack sizes can vary. Use a shop code in `seller`.
+- Enter a positive `size` with `unit` set to `ml` or `g`. Leave both blank for an unknown size. Enter the pack price in `price_etb` without currency labels or thousands separators. Leave an unknown price blank.
+- Rank 1 means the lowest known unit price within that variant and unit in the supplied file. Ties share a rank. A single comparable offer also gets rank 1. The report cannot establish the lowest price in the wider market.
+
+The [comparison query](script/price_comparison.sql) runs in memory. The command leaves your CSV and catalog unchanged.
+
 ## First milestone
 
 Use the [channel audit](research/channel-audit.md) to choose a category based on observable prices and product details. Sunscreen is a candidate.
