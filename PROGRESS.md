@@ -1,5 +1,9 @@
 # Progress
 
+## 2026-12-31 · Git attribution
+
+Corrected the repository's local author settings and added checks for placeholder author and committer identities before commits and merges. Earlier published commits retain their original authorship.
+
 ## 2026-12-31 · Comparing pack prices
 
 Added a [missing price exercise](research/missing-prices.sql) and an [offline comparison command](script/price_comparison.py) for reviewed CSV offers. The fictional example shows how a higher pack price can buy more product per birr. Tested ties, missing values, separate variants and measurement units, and invalid rows. The next step is to check exact variants and pack sizes on a permitted sample of local offers.

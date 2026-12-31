@@ -156,6 +156,18 @@ Older snapshots lack group IDs. The next authorized import adds the column and f
 
 ## Local setup
 
+### Git attribution
+
+Use an email linked to your GitHub account or the noreply address shown in
+[GitHub email settings](https://github.com/settings/emails). On a fresh clone,
+review the [local hooks](.githooks) and enable them with
+`git config --local core.hooksPath .githooks`. If you use other hooks, integrate
+the check with those first. Run `git hook run pre-commit` to test your identity
+without creating a commit. The hooks reject common placeholder names and email
+domains before ordinary commits and merges. They cannot verify account ownership.
+
+### Python environment
+
 Use Python 3.12. In PowerShell, run these commands from the project folder on a fresh checkout.
 
 ```powershell
